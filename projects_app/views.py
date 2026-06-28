@@ -1,10 +1,9 @@
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from .models import Contact,Certificate,Skill
+from .models import Contact,Certificate,Skill, Teaches
 import json
 
-# Create your views here.
 
 def contact_view(request):
     if request.method == 'POST':
@@ -15,7 +14,6 @@ def contact_view(request):
             subject = data.get('subject')
             message = data.get('message')
             
-            # Save to database
             Contact.objects.create(
                 name=name,
                 email=email,
@@ -46,7 +44,9 @@ def contact_view(request):
 def home_view(request):
     skills = Skill.objects.all()
     certificates = Certificate.objects.all()
+    teaches = Teaches.objects.all()
     return render(request, 'index.html', {
         'skills': skills,
-        'certificates': certificates
+        'certificates': certificates,
+        'teaches': teaches,
     })

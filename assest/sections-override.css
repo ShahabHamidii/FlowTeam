@@ -1,0 +1,256 @@
+/* ============================================================
+   ABOUT + PORTFOLIO — UI UPGRADE
+   این فایل رو هم لینک کن بعد از flow-override.css
+============================================================ */
+
+/* ============================================================
+   ABOUT US — مینیمال و حرفه‌ای
+============================================================ */
+#about.about {
+    background: var(--bg-primary);
+    padding: 7rem 0;
+    position: relative;
+}
+#about.about::before { display: none; }
+
+#about .section-title {
+    margin-bottom: 1rem !important;
+}
+
+.about-lead {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 580px;
+    margin: 0 auto 4rem;
+    line-height: 1.8;
+}
+
+/* stats row */
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--glass-border);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 4rem;
+}
+.about-stat {
+    background: var(--bg-card);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: background 0.3s;
+}
+.about-stat:hover { background: var(--bg-secondary); }
+.about-stat-num {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1e5fa8;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+[data-theme="dark"] .about-stat-num { color: #4da6ff; }
+.about-stat-label {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* two column: text + tags */
+.about-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+}
+.about-body-text h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+.about-body-text p {
+    color: var(--text-secondary);
+    line-height: 1.9;
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+}
+.about-divider {
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #1e5fa8, #4da6ff);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+}
+
+/* skills inside about */
+#about .skills {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0;
+}
+.skill-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+.skill-row:last-child { border-bottom: none; }
+.skill-row-name {
+    min-width: 120px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.skill-row-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-secondary);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.skill-row-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1e5fa8, #4da6ff);
+    border-radius: 2px;
+    transition: width 1s ease;
+}
+.skill-row-pct {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    min-width: 36px;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .about-stats { grid-template-columns: 1fr; }
+    .about-body  { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+/* ============================================================
+   PORTFOLIO — کارت‌های بزرگ با hover effect قوی
+============================================================ */
+#portfolio.portfolio {
+    background: var(--bg-secondary);
+    padding: 7rem 0;
+}
+
+.portfolio-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2rem !important;
+}
+
+.portfolio-item-link { text-decoration: none; }
+
+.portfolio-item {
+    border-radius: 20px !important;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--glass-border) !important;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1),
+                box-shadow 0.4s cubic-bezier(0.4,0,0.2,1) !important;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+.portfolio-item:hover {
+    transform: translateY(-12px) !important;
+    box-shadow: 0 30px 60px rgba(13,45,82,0.18) !important;
+}
+
+/* تصویر بزرگ‌تر */
+.portfolio-image {
+    aspect-ratio: 16/9 !important;
+    position: relative;
+    overflow: hidden;
+}
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.portfolio-item:hover .portfolio-image img {
+    transform: scale(1.08);
+}
+
+/* overlay روی تصویر */
+.portfolio-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(13,45,82,0.85) 0%,
+        rgba(13,45,82,0.2) 50%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.portfolio-item:hover .portfolio-image::after { opacity: 1; }
+
+/* آیکون لینک روی hover */
+.portfolio-image::before {
+    content: '↗';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    font-size: 2rem;
+    color: white;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.portfolio-item:hover .portfolio-image::before {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.portfolio-content {
+    padding: 1.75rem 2rem 2rem !important;
+}
+.portfolio-content h4 {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 0.6rem !important;
+    transition: color 0.3s;
+}
+.portfolio-item:hover .portfolio-content h4 { color: #1e5fa8; }
+[data-theme="dark"] .portfolio-item:hover .portfolio-content h4 { color: #4da6ff; }
+
+.portfolio-content p {
+    font-size: 0.92rem !important;
+    line-height: 1.7 !important;
+    color: var(--text-secondary) !important;
+    margin-bottom: 1.2rem !important;
+}
+
+.tech-tag {
+    background: rgba(30,95,168,0.08) !important;
+    color: #1e5fa8 !important;
+    border: 1px solid rgba(30,95,168,0.2) !important;
+    border-radius: 6px !important;
+    font-size: 0.8rem !important;
+    padding: 0.3rem 0.75rem !important;
+    font-weight: 500 !important;
+}
+[data-theme="dark"] .tech-tag {
+    background: rgba(77,166,255,0.1) !important;
+    color: #4da6ff !important;
+    border-color: rgba(77,166,255,0.2) !important;
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: 1fr !important; }
+}

@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from projects_app.models import Project, Skill, Certificate
+from projects_app.models import Project, Skill, Certificate, Teaches
 
 # Customize your team landing page content here.
 TEAM = {
@@ -82,6 +82,7 @@ def home(request):
     projects = Project.objects.all()
     skills = Skill.objects.all()
     certificates = Certificate.objects.all()
+    teaches = Teaches.objects.all()
     return render(
         request,
         "index.html",
@@ -90,5 +91,6 @@ def home(request):
             "projects": projects,
             "skills": skills,
             "certificates": certificates,
+            "teaches": teaches,
         },
     )

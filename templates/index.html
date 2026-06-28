@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flow Team - Creative Agency</title>
+    <link href="{% static 'sections-override.css' %}" rel="stylesheet">
     <link href="{% static 'templatemo-personal-style.css' %}" rel="stylesheet">
     <style>
         :root {
@@ -687,19 +688,90 @@
 </section>
 
 <!-- ABOUT -->
+<!-- ===== ABOUT — جایگزین section قبلی ===== -->
 <section id="about" class="about">
     <div class="container">
         <h2 class="section-title fade-in">About Us</h2>
-        <h3 class="section-title fade-in">help
-            businesses grow and stand out</h3>
-        <div class="about-content">
-            <div class="about-text slide-in-right">
-                <div class="skills"></div>
+        <p class="about-lead fade-in">
+            We are a creative agency obsessed with design, technology, and storytelling —
+            turning ideas into experiences that last.
+        </p>
+
+        <!-- آمار -->
+        <div class="about-stats fade-in">
+            <div class="about-stat">
+                <span class="about-stat-num">+50</span>
+                <span class="about-stat-label">Projects Delivered</span>
+            </div>
+            <div class="about-stat">
+                <span class="about-stat-num">+30</span>
+                <span class="about-stat-label">Happy Clients</span>
+            </div>
+            <div class="about-stat">
+                <span class="about-stat-num">3+</span>
+                <span class="about-stat-label">Years Experience</span>
+            </div>
+        </div>
+
+        <!-- متن + اسکیل‌ها -->
+        <div class="about-body">
+            <div class="about-body-text slide-in-left">
+                <div class="about-divider"></div>
+                <h3>We build digital products that people love to use.</h3>
+                <p>
+                    From branding and UI/UX design to full-stack development and motion,
+                    our team crafts solutions tailored to your goals — not templates.
+                </p>
+                <p>
+                    Every project starts with listening. We dig deep into your vision,
+                    then translate it into clean, purposeful work.
+                </p>
+            </div>
+            <div class="slide-in-right">
+                <div class="skills" id="skillsContainer">
+                    {% for skill in skills %}
+                        <div class="skill-row">
+                            <span class="skill-row-name">{{ skill.name }}</span>
+                            <div class="skill-row-bar">
+                                <div class="skill-row-fill" style="width: {{ skill.level }}%"></div>
+                            </div>
+                            <span class="skill-row-pct">{{ skill.level }}%</span>
+                        </div>
+                    {% empty %}
+                        <div class="skill-row">
+                            <span class="skill-row-name">Branding</span>
+                            <div class="skill-row-bar">
+                                <div class="skill-row-fill" style="width:90%"></div>
+                            </div>
+                            <span class="skill-row-pct">90%</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-row-name">UI/UX</span>
+                            <div class="skill-row-bar">
+                                <div class="skill-row-fill" style="width:85%"></div>
+                            </div>
+                            <span class="skill-row-pct">85%</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-row-name">Web Dev</span>
+                            <div class="skill-row-bar">
+                                <div class="skill-row-fill" style="width:80%"></div>
+                            </div>
+                            <span class="skill-row-pct">80%</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-row-name">Motion</span>
+                            <div class="skill-row-bar">
+                                <div class="skill-row-fill" style="width:75%"></div>
+                            </div>
+                            <span class="skill-row-pct">75%</span>
+                        </div>
+                    {% endfor %}
+                </div>
             </div>
         </div>
     </div>
 </section>
-
 <!-- PORTFOLIO -->
 <section id="portfolio" class="portfolio">
     <div class="container">
@@ -761,6 +833,25 @@
                         </li>
                     {% empty %}
                         <li style="text-align:center; color:var(--text-secondary);">مدرکی ثبت نشده.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div style="flex:1 1 320px; background:var(--bg-card); border-radius:18px; box-shadow:var(--shadow-md); padding:2rem; min-width:280px;">
+                <h2 class="section-title" style="margin-bottom:1.5rem; text-align:center;">Our Work</h2>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    {% for teach in teaches %}
+                        <li style="margin-bottom:1.2rem; border-bottom:1px solid #f1f1f1; padding-bottom:1rem;">
+                            <div style="font-weight:500; color:var(--ft-highlight);">{{ teach.title }}</div>
+                            <div style="font-size:.95em; color:var(--text-secondary); margin-bottom:.3em;">
+                                {{ teach.teacher }} &bull; <span
+                                    style="color:var(--ft-accent);">date: {{ teach.date_start }}, {{ teach.date_end }}</span>
+                                <span style="color:var(--ft-accent);">price {{ teach.price }}</span>
+                            </div>
+                            {% if teach.file %}<a href="{{ teach.file.url }}" download
+                                                  style="font-size:.92em; color:var(--ft-accent); text-decoration:underline; font-weight:500;">Download</a>{% endif %}
+                        </li>
+                    {% empty %}
+                        <li style="text-align:center; color:var(--text-secondary);">آموزشی ثبت نشده.</li>
                     {% endfor %}
                 </ul>
             </div>
